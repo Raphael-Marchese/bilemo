@@ -1,7 +1,6 @@
 @startuml
 class User {
     + id : int
-    + username : string
     + email : string
     + password : string
 }
