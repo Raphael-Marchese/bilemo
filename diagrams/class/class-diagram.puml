@@ -48,5 +48,4 @@ class Client {
 User "0..*" -- "1" Client : linked
 Product "0..*" -- "0..*" Client : getInfos
 
-
 @enduml
