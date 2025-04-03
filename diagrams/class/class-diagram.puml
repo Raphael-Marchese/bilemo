@@ -42,7 +42,7 @@ class Product {
 class Client {
     + id : int
     + token : string
-    + refresh_token
+    + refresh_token : string
 }
 
 User "0..*" -- "1" Client : linked
