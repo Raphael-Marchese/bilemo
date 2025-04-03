@@ -1,0 +1,25 @@
+@startuml
+
+actor "Client connecté" as ClientConnecte
+
+package Produits {
+usecase "Consulter la liste des produits BileMo" as ConsulterListeProduits
+usecase "consulter les détails d’un produit BileMo" as ConsulterDetailProduit
+}
+
+package Utilisateur {
+usecase "Ajouter un nouvel utilisateur lié" as AjouterUtilisateur
+usecase "Supprimer un nouvel utilisateur lié" as SupprimerUtilisateur
+usecase "Consulter la liste des utilisateurs inscrits liés à un client sur le site web " as ConsulterListeUtilisateurs
+usecase "Consulter le détail d’un utilisateur inscrit lié à un client" as ConsulterDetailUtilisateur
+}
+
+ConsulterListeProduits <-- ClientConnecte
+ConsulterDetailProduit <-- ClientConnecte
+
+ClientConnecte --> ConsulterListeUtilisateurs
+ClientConnecte --> ConsulterDetailUtilisateur
+ClientConnecte --> SupprimerUtilisateur
+ClientConnecte --> AjouterUtilisateur
+
+@enduml
