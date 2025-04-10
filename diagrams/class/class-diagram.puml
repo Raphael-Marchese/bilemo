@@ -15,21 +15,21 @@ class Product {
     + color: string,
     + price : int
     + available: true
-    + operating_system: string
+    + operatingSystem: string
     + processor: string,
     + ram: string,
     + storage: string,
-    + screen_size : string,
+    + screenSize : string,
     + images : List<string>
-    + battery_capacity: string,
-    + fast_charging : boolean,
-    + 5G_support: boolean,
+    + batteryCapacity: string,
+    + fastCharging : boolean,
+    + 5GSupport: boolean,
     + wifi : string,
     + bluetooth: string,
     + nfc: boolean,
-    + usb_port: string,
-    + headphone_jack: boolean,
-    + dual_sim: boolean,
+    + usbPort: string,
+    + headphoneJack: boolean,
+    + dualSim: boolean,
     + height: string,
     + width: string,
     + thickness: string,
@@ -41,11 +41,10 @@ class Product {
 class Client {
     + id : int
     + token : string
-    + refresh_token : string
+    + refreshToken : string
     + user : User[]
 }
 
 User "0..*" -- "1" Client : linked
-Product "0..*" -- "0..*" Client : getInfos
 
 @enduml
