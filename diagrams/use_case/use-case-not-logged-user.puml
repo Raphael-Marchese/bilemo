@@ -1,0 +1,11 @@
+@startuml
+
+actor "Utilisateur non connecté" as UtilisateurNonConnecte
+
+package Profile {
+    usecase "Se connecter" as SeConnecter
+}
+
+SeConnecter <-- UtilisateurNonConnecte
+
+@enduml

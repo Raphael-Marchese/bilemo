@@ -1,0 +1,30 @@
+@startuml
+actor UtilisateurNonConnecte
+participant "Api"
+participant "Base de données"
+
+== Connexion ==
+UtilisateurNonConnecte -> "Api" : Envoyer informations de connexion
+"Api" -> "Base de données" : Vérifier identifiants
+
+alt Si valide
+    "Base de données" --> "Api" : Identifiants corrects
+    "Api" -> "Api" : Générer un token JWT
+    "Api" -> UtilisateurNonConnecte : Stocker le token
+else Si invalide
+    "Base de données" --> "Api" : Identifiants incorrects
+    "Api" --> "UtilisateurNonConnecte" : Message d'erreur
+end
+
+== Accès aux ressources protégées ==
+UtilisateurNonConnecte -> "Api" : Envoie une requête avec le token JWT
+"Api" -> "Api" : Vérifier la validité du token
+
+alt Si token valide
+    "Api" -> "Base de données" : Récupérer les données de l'utilisateur
+    "Base de données" --> "Api" : Retourne les données demandées
+    "Api" --> UtilisateurNonConnecte : Répond avec les données
+else Si token invalide ou expiré
+    "Api" --> UtilisateurNonConnecte : Erreur d'authentification (401 Unauthorized)
+end
+@enduml

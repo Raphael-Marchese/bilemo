@@ -1,0 +1,50 @@
+@startuml
+class User {
+    + id : int
+    + email : string
+    + password : string
+}
+
+class Product {
+    + id : int
+    + name : string
+    + brand : string
+    + model: string,
+    + release_date : DateTime
+    + description : string
+    + color: string,
+    + price : int
+    + available: true
+    + operatingSystem: string
+    + processor: string,
+    + ram: string,
+    + storage: string,
+    + screenSize : string,
+    + images : List<string>
+    + batteryCapacity: string,
+    + fastCharging : boolean,
+    + 5GSupport: boolean,
+    + wifi : string,
+    + bluetooth: string,
+    + nfc: boolean,
+    + usbPort: string,
+    + headphoneJack: boolean,
+    + dualSim: boolean,
+    + height: string,
+    + width: string,
+    + thickness: string,
+    + weight: string,
+    + get() : json
+    + getCollection() : json
+}
+
+class Client {
+    + id : int
+    + token : string
+    + refreshToken : string
+    + users : User[]
+}
+
+User "0..*" -- "1" Client : linked
+
+@enduml

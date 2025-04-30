@@ -1,0 +1,64 @@
+@startuml
+actor Client
+participant "Page de Gestion"
+participant "API"
+participant "Base de données"
+
+== Accès aux ressources protégées ==
+Client -> "API" : Envoie une requête avec le token JWT
+"API" -> "API" : Vérifier la validité du token
+
+alt Si token valide
+    "API" -> "Base de données" : Vérifier les permissions du client
+    "Base de données" --> "API" : Permissions valides
+
+    alt Demande de liste des produits
+        Client -> "API" : Demander la liste des produits
+        "API" -> "Base de données" : Récupérer la liste des produits
+        "Base de données" --> "API" : Retourne la liste des produits en JSON
+        "API" --> Client : Afficher la liste des produits
+    end
+
+    alt Demande du détail d'un produit
+        Client -> "API" : Demander le détail d'un produit
+        "API" -> "Base de données" : Récupérer les détails du produit
+        "Base de données" --> "API" : Retourne les détails du produit en JSON
+        "API" --> Client : Afficher les détails du produit
+    end
+
+    alt Demande de la liste des utilisateurs liés
+        Client -> "API" : Demander la liste des utilisateurs liés
+        "API" -> "Base de données" : Récupérer la liste des utilisateurs
+        "Base de données" --> "API" : Retourne la liste des utilisateurs en JSON
+        "API" --> Client : Envoie la liste des utilisateurs en JSON
+    end
+
+    alt Demande du détail d'un utilisateur lié
+        Client -> "API" : Demande le détail de l'utilisateur
+        "API" -> "Base de données" : Récupérer les détails de l'utilisateur
+        "Base de données" --> "API" : Retourne les détails en JSON
+        "API" --> Client : Envoie les détails de l'utilisateur en JSON
+    end
+
+    alt Ajout d'un utilisateur lié
+        Client -> "API" : Envoie les informations du nouvel utilisateur
+        "API" -> "API" : Vérifier la validité du token du client pour l'action
+        "API" -> "Base de données" : Ajouter un nouvel utilisateur relié au client
+        "Base de données" --> "API" : Confirme l'ajout
+        "API" --> Client : Réponse JSON (succès ou erreur)
+    end
+
+    alt Suppression d'un utilisateur lié
+        Client -> "API" : Envoie la requête de suppression
+        "API" -> "API" : Vérifier la validité du token du client pour l'action
+        "API" -> "Base de données" : Supprimer l'utilisateur relié au client
+        "Base de données" --> "API" : Confirme la suppression
+        "API" --> Client : Réponse JSON (succès ou erreur)
+    end
+
+    "API" --> Client : Retourne les données demandées en JSON
+else Si token invalide ou expiré
+    "API" --> Client : Erreur d'authentification (401 Unauthorized)
+end
+@enduml
+
