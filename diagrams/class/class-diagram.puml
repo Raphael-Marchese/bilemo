@@ -10,7 +10,7 @@ class Product {
     + name : string
     + brand : string
     + model: string,
-    + releaseDate : DateTime
+    + release_date : DateTime
     + description : string
     + color: string,
     + price : int
@@ -42,7 +42,7 @@ class Client {
     + id : int
     + token : string
     + refreshToken : string
-    + user : User[]
+    + users : User[]
 }
 
 User "0..*" -- "1" Client : linked
