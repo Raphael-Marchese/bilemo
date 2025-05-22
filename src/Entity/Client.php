@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ClientRepository::class)]
 class Client implements PasswordAuthenticatedUserInterface, UserInterface
@@ -15,9 +16,11 @@ class Client implements PasswordAuthenticatedUserInterface, UserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups([User::USER_DETAIL])]
     public ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups([User::USER_DETAIL])]
     public ?string $name = null;
 
     #[ORM\Column(length: 255, nullable: true)]
