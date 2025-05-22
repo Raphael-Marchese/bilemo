@@ -24,7 +24,7 @@ class UserController extends AbstractController
 {
     #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/users', name: 'user', methods: ['GET'])]
-    #[Cache(maxage: 3600, public: true, mustRevalidate: true)]
+    #[Cache(maxage: 3600, public: false, mustRevalidate: true)]
     public function getUserList(
         #[CurrentUser] ?Client $client,
         UserRepository $userRepository,
