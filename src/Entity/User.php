@@ -6,23 +6,30 @@ use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 class User implements PasswordAuthenticatedUserInterface, UserInterface
 {
+    const USER_LIST = "user-list";
+    const USER_DETAIL = "user-detail";
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups([self::USER_LIST, self::USER_DETAIL])]
     public ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups([self::USER_LIST, self::USER_DETAIL])]
     public ?string $email = null;
 
     #[ORM\Column(length: 255)]
     public ?string $password = null;
 
     #[ORM\ManyToOne(inversedBy: 'users')]
+    #[Groups([self::USER_DETAIL])]
     public ?Client $client = null;
 
     public function getPassword(): ?string
@@ -30,6 +37,7 @@ class User implements PasswordAuthenticatedUserInterface, UserInterface
         return $this->password;
     }
 
+    #[Groups([self::USER_DETAIL])]
     public function getRoles(): array
     {
         return ['ROLE_USER'];
@@ -42,6 +50,6 @@ class User implements PasswordAuthenticatedUserInterface, UserInterface
 
     public function getUserIdentifier(): string
     {
-        return (string) $this->email;
+        return (string)$this->email;
     }
 }
