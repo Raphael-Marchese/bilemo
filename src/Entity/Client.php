@@ -71,6 +71,5 @@ class Client implements PasswordAuthenticatedUserInterface, UserInterface
 
     public function eraseCredentials(): void
     {
-        $this->password = null;
     }
 }
