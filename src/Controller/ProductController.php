@@ -7,14 +7,16 @@ use App\Repository\ProductRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\Cache;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final class ProductController extends AbstractController
 {
-    #[IsGranted('ROLE_USER', message: 'You are not allowed to access to these information')]
+    #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/products', name: 'product', methods: ['GET'])]
+    #[Cache(maxage: 3600, public: true, mustRevalidate: true)]
     public function getProductList(ProductRepository $productRepository, SerializerInterface $serializer): JsonResponse
     {
         $productList = $productRepository->findAll();
@@ -22,7 +24,7 @@ final class ProductController extends AbstractController
         return new JsonResponse($jsonProductList, Response::HTTP_OK, [], true);
     }
 
-    #[IsGranted('ROLE_USER', message: 'You are not allowed to access to these information')]
+    #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/products/{id}', name: 'detailProduct', methods: ['GET'])]
     public function getDetailProduct(Product $product,  SerializerInterface $serializer): JsonResponse
     {
