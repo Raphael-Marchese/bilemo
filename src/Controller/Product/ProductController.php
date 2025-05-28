@@ -20,7 +20,7 @@ final class ProductController extends AbstractController
     public function getProductList(ProductRepository $productRepository, SerializerInterface $serializer): JsonResponse
     {
         $productList = $productRepository->findAll();
-        $jsonProductList= $serializer->serialize($productList, 'json');
+        $jsonProductList= $serializer->serialize($productList, 'json', ['groups' => Product::PRODUCT_LIST]);
         return new JsonResponse($jsonProductList, Response::HTTP_OK, [], true);
     }
 
@@ -28,7 +28,7 @@ final class ProductController extends AbstractController
     #[Route('/api/products/{id}', name: 'detailProduct', methods: ['GET'])]
     public function getDetailProduct(Product $product,  SerializerInterface $serializer): JsonResponse
     {
-        $jsonProduct= $serializer->serialize($product, 'json');
+        $jsonProduct= $serializer->serialize($product, 'json', ['groups' => Product::PRODUCT_DETAIL]);
         return new JsonResponse($jsonProduct, Response::HTTP_OK, [], true);
     }
 
