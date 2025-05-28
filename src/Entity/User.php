@@ -15,6 +15,8 @@ class User implements PasswordAuthenticatedUserInterface, UserInterface
     const USER_LIST = "user-list";
     const USER_DETAIL = "user-detail";
 
+    const USER_WRITE = "user-write";
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -29,7 +31,7 @@ class User implements PasswordAuthenticatedUserInterface, UserInterface
     public ?string $password = null;
 
     #[ORM\ManyToOne(inversedBy: 'users')]
-    #[Groups([self::USER_DETAIL])]
+    #[Groups([self::USER_DETAIL, self::USER_WRITE])]
     public ?Client $client = null;
 
     public function getPassword(): ?string
