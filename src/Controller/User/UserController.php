@@ -97,7 +97,7 @@ class UserController extends AbstractController
         if ($user->client !== $client) {
             return $this->json(['error' => 'Access Denied'], Response::HTTP_FORBIDDEN);
         }
-        
+
         $entityManager->remove($user);
         $entityManager->flush();
 

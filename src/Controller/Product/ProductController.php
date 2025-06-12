@@ -18,9 +18,10 @@ final class ProductController extends AbstractController
     #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/products', name: 'product', methods: ['GET'])]
     #[Cache(maxage: 3600, public: true, mustRevalidate: true)]
-    public function getProductList(ProductRepository $productRepository, SerializerInterface $serializer,
-    ): JsonResponse
-    {
+    public function getProductList(
+        ProductRepository $productRepository,
+        SerializerInterface $serializer,
+    ): JsonResponse {
         $productList = $productRepository->findAll();
 
         $context = SerializationContext::create()
@@ -33,13 +34,13 @@ final class ProductController extends AbstractController
 
     #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/products/{id}', name: 'detailProduct', methods: ['GET'])]
-    public function getDetailProduct(Product $product,  SerializerInterface $serializer): JsonResponse
+    public function getDetailProduct(Product $product, SerializerInterface $serializer): JsonResponse
     {
         $context = SerializationContext::create()
             ->setGroups([Product::PRODUCT_DETAIL])
             ->enableMaxDepthChecks();
 
-        $jsonProduct= $serializer->serialize($product, 'json', $context);
+        $jsonProduct = $serializer->serialize($product, 'json', $context);
         return new JsonResponse($jsonProduct, Response::HTTP_OK, [], true);
     }
 

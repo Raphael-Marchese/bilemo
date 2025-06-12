@@ -25,7 +25,6 @@ use Hateoas\Configuration\Annotation as Hateoas;
         untilVersion: null
     )
 )]
-
 /**
  * Relation "list" => collection de users
  * N’apparaît que dans le groupe USER_LIST
@@ -46,8 +45,6 @@ class User implements PasswordAuthenticatedUserInterface, UserInterface
     public const USER_LIST = "users";
     public const USER_DETAIL = "detailUser";
 
-    public const USER_WRITE = "user-write";
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -63,7 +60,7 @@ class User implements PasswordAuthenticatedUserInterface, UserInterface
     public ?string $password = null;
 
     #[ORM\ManyToOne(inversedBy: 'users')]
-    #[Serializer\Groups([self::USER_DETAIL, self::USER_WRITE])]
+    #[Serializer\Groups([self::USER_DETAIL])]
     #[ORM\JoinColumn(nullable: false)]
     public ?Client $client = null;
 

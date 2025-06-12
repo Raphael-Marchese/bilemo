@@ -22,7 +22,6 @@ use Hateoas\Configuration\Annotation as Hateoas;
         untilVersion: null
     )
 )]
-
 /**
  * Relation "list" => collection de produits
  * N’apparaît que dans le groupe PRODUCT_LIST
@@ -40,7 +39,7 @@ use Hateoas\Configuration\Annotation as Hateoas;
 )]
 class Product
 {
-    public const PRODUCT_LIST   = 'product';
+    public const PRODUCT_LIST = 'product';
     public const PRODUCT_DETAIL = 'detailProduct';
 
     #[ORM\Id]
