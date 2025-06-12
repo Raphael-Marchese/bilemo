@@ -72,4 +72,9 @@ class Client implements PasswordAuthenticatedUserInterface, UserInterface
     public function eraseCredentials(): void
     {
     }
+
+    public function getid(): ?int
+    {
+        return $this->id;
+    }
 }

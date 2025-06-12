@@ -1,0 +1,345 @@
+openapi: 3.0.3
+info:
+  title: Bilemo
+  description: Documentation de l’API RESTful avec niveau 3 Richardson (HATEOAS).
+  version: 1.0.0
+servers:
+  - url: https://mon-domaine.com
+    description: Serveur de production
+  - url: http://localhost:8000
+    description: Environnement de développement
+
+paths:
+  /api/products:
+    get:
+      summary: Liste des produits
+      tags:
+        - Product
+      security:
+        - bearerAuth: [ ]
+      responses:
+        '200':
+          description: Liste de produits (vue liste)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductList'
+
+  /api/products/{id}:
+    get:
+      summary: Détail d’un produit
+      tags:
+        - Product
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - name: id
+          in: path
+          description: Identifiant du produit
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Détail complet d’un produit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+
+  /api/users:
+    get:
+      summary: Liste des utilisateurs du client courant
+      tags:
+        - User
+      security:
+        - bearerAuth: [ ]
+      responses:
+        '200':
+          description: Liste d’utilisateurs (vue liste)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserList'
+
+    post:
+      summary: Créer un nouvel utilisateur
+      tags:
+        - User
+      security:
+        - bearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateDto'
+      responses:
+        '201':
+          description: Utilisateur créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDetail'
+
+  /api/users/{id}:
+    get:
+      summary: Détail d’un utilisateur
+      tags:
+        - User
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - name: id
+          in: path
+          description: Identifiant de l’utilisateur
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Détail complet d’un utilisateur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDetail'
+
+    delete:
+      summary: Supprimer un utilisateur
+      tags:
+        - User
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - name: id
+          in: path
+          description: Identifiant de l’utilisateur
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Utilisateur supprimé
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    # =========================
+    # Produit vue liste (group PRODUCT_LIST)
+    ProductList:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          nullable: true
+        brand:
+          type: string
+          nullable: true
+        model:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        price:
+          type: integer
+          nullable: true
+        isAvailable:
+          type: boolean
+          nullable: true
+        images:
+          type: array
+          items:
+            type: string
+          nullable: true
+        _links:
+          type: object
+          properties:
+            self:
+              type: object
+              properties:
+                href:
+                  type: string
+            list:
+              type: object
+              properties:
+                href:
+                  type: string
+
+    # =========================
+    # Produit vue détail (group PRODUCT_DETAIL)
+    ProductDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          nullable: true
+        brand:
+          type: string
+          nullable: true
+        model:
+          type: string
+          nullable: true
+        releasedAt:
+          type: string
+          format: date-time
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        color:
+          type: string
+          nullable: true
+        price:
+          type: integer
+          nullable: true
+        isAvailable:
+          type: boolean
+          nullable: true
+        operatingSystem:
+          type: string
+          nullable: true
+        processor:
+          type: string
+          nullable: true
+        ram:
+          type: string
+          nullable: true
+        storage:
+          type: string
+          nullable: true
+        screenSize:
+          type: string
+          nullable: true
+        images:
+          type: array
+          items:
+            type: string
+          nullable: true
+        batteryCapacity:
+          type: string
+          nullable: true
+        hasFastCharging:
+          type: boolean
+          nullable: true
+        wifi:
+          type: string
+          nullable: true
+        bluetooth:
+          type: string
+          nullable: true
+        hasNfc:
+          type: boolean
+          nullable: true
+        usbPort:
+          type: string
+          nullable: true
+        hasHeadphoneJack:
+          type: boolean
+          nullable: true
+        hasDualSim:
+          type: boolean
+          nullable: true
+        height:
+          type: string
+          nullable: true
+        width:
+          type: string
+          nullable: true
+        weight:
+          type: string
+          nullable: true
+        _links:
+          type: object
+          properties:
+            self:
+              type: object
+              properties:
+                href:
+                  type: string
+            list:
+              type: object
+              properties:
+                href:
+                  type: string
+
+    # =========================
+    # Utilisateur vue liste (group USER_LIST)
+    UserList:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        _links:
+          type: object
+          properties:
+            self:
+              type: object
+              properties:
+                href:
+                  type: string
+            list:
+              type: object
+              properties:
+                href:
+                  type: string
+
+    # =========================
+    # Utilisateur vue détail (group USER_DETAIL)
+    UserDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        client:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+        _links:
+          type: object
+          properties:
+            self:
+              type: object
+              properties:
+                href:
+                  type: string
+            list:
+              type: object
+              properties:
+                href:
+                  type: string
+
+    # =========================
+    # DTO pour création utilisateur
+    UserCreateDto:
+      type: object
+      required:
+        - email
+        - plainPassword
+      properties:
+        email:
+          type: string
+        plainPassword:
+          type: string
+          format: password

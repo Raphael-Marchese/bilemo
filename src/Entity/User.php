@@ -6,32 +6,62 @@ use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Component\Serializer\Attribute\Groups;
+use JMS\Serializer\Annotation\Groups;
+use JMS\Serializer\Annotation as Serializer;
+use Hateoas\Configuration\Annotation as Hateoas;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-#[ORM\Table(name: '`user`')]
+#[ORM\Table(name: '"user"')]
+#[Serializer\XmlRoot('user')]
+#[Hateoas\Relation(
+    "self",
+    href: new Hateoas\Route(
+        self::USER_DETAIL,
+        parameters: ["id" => "expr(object.getId())"]
+    ),
+    exclusion: new Hateoas\Exclusion(
+        groups: [self::USER_LIST, self::USER_DETAIL],
+        sinceVersion: null,
+        untilVersion: null
+    )
+)]
+/**
+ * Relation "list" => collection de users
+ * N’apparaît que dans le groupe USER_LIST
+ */
+#[Hateoas\Relation(
+    "list",
+    href: new Hateoas\Route(
+        self::USER_LIST
+    ),
+    exclusion: new Hateoas\Exclusion(
+        groups: [self::USER_LIST, self::USER_DETAIL],
+        sinceVersion: null,
+        untilVersion: null
+    )
+)]
 class User implements PasswordAuthenticatedUserInterface, UserInterface
 {
-    const USER_LIST = "user-list";
-    const USER_DETAIL = "user-detail";
-
-    const USER_WRITE = "user-write";
+    public const USER_LIST = "users";
+    public const USER_DETAIL = "detailUser";
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    #[Groups([self::USER_LIST, self::USER_DETAIL])]
+    #[Serializer\XmlAttribute]
+    #[Serializer\Groups([self::USER_LIST, self::USER_DETAIL])]
     public ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups([self::USER_LIST, self::USER_DETAIL])]
+    #[Serializer\Groups([self::USER_LIST, self::USER_DETAIL])]
     public ?string $email = null;
 
     #[ORM\Column(length: 255)]
     public ?string $password = null;
 
     #[ORM\ManyToOne(inversedBy: 'users')]
-    #[Groups([self::USER_DETAIL, self::USER_WRITE])]
+    #[Serializer\Groups([self::USER_DETAIL])]
+    #[ORM\JoinColumn(nullable: false)]
     public ?Client $client = null;
 
     public function getPassword(): ?string
@@ -53,5 +83,10 @@ class User implements PasswordAuthenticatedUserInterface, UserInterface
     public function getUserIdentifier(): string
     {
         return (string)$this->email;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 }

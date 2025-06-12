@@ -17,19 +17,18 @@ class UserRepository extends ServiceEntityRepository
         parent::__construct($registry, User::class);
     }
 
-        /**
-         * @return User[] Returns an array of User objects
-         */
-        public function findByClient(Client $client): array
-        {
-            return $this->createQueryBuilder('u')
-                ->select('u.id','u.email')
-                ->andWhere('u.client = :client')
-                ->setParameter('client', $client)
-                ->orderBy('u.id', 'ASC')
-               ->getQuery()
-               ->getArrayResult();
-        }
+    /**
+     * @return User[] Returns an array of User objects
+     */
+    public function findByClient(Client $client): array
+    {
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.client = :client')
+            ->setParameter('client', $client)
+            ->orderBy('u.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
     //    public function findOneBySomeField($value): ?User
     //    {

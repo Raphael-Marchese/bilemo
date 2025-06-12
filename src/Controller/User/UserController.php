@@ -9,6 +9,8 @@ use App\Entity\Client;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use JMS\Serializer\SerializationContext;
+use JMS\Serializer\SerializerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,12 +20,11 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Component\Serializer\SerializerInterface;
 
 class UserController extends AbstractController
 {
     #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
-    #[Route('/api/users', name: 'user', methods: ['GET'])]
+    #[Route('/api/users', name: 'users', methods: ['GET'])]
     #[Cache(maxage: 3600, public: false, mustRevalidate: true)]
     public function getUserList(
         #[CurrentUser] ?Client $client,
@@ -35,7 +36,12 @@ class UserController extends AbstractController
         }
 
         $userList = $userRepository->findByClient($client);
-        $jsonUserList = $serializer->serialize($userList, 'json', ['groups' => User::USER_LIST]);
+        $context = SerializationContext::create()
+            ->setGroups([User::USER_LIST])
+            ->enableMaxDepthChecks();
+
+
+        $jsonUserList = $serializer->serialize($userList, 'json', $context);
         return new JsonResponse($jsonUserList, Response::HTTP_OK, [], true);
     }
 
@@ -49,8 +55,11 @@ class UserController extends AbstractController
         if ($user->client !== $client) {
             return $this->json(['error' => 'Access Denied'], Response::HTTP_FORBIDDEN);
         }
+        $context = SerializationContext::create()
+            ->setGroups([User::USER_DETAIL])
+            ->enableMaxDepthChecks();
 
-        $jsonUser = $serializer->serialize($user, 'json', ['groups' => User::USER_DETAIL]);
+        $jsonUser = $serializer->serialize($user, 'json', $context);
         return new JsonResponse($jsonUser, Response::HTTP_OK, [], true);
     }
 
@@ -88,7 +97,7 @@ class UserController extends AbstractController
         if ($user->client !== $client) {
             return $this->json(['error' => 'Access Denied'], Response::HTTP_FORBIDDEN);
         }
-        
+
         $entityManager->remove($user);
         $entityManager->flush();
 
