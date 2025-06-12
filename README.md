@@ -3,8 +3,8 @@
 ## How to install ? 
 
 > * Clone the git repositroy
-  >   * git clone git@github.com:Raphael-Marchese/snowTricks.git
-  >   * cd snowTricks
+  >   * git clone git@github.com:Raphael-Marchese/bilemo.git
+  >   * cd bilemo
 > * build docker
   >   * docker compose build
 > * Run the docker container
