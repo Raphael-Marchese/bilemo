@@ -20,9 +20,15 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 class UserController extends AbstractController
 {
+    public function __construct(private TagAwareCacheInterface $cache)
+    {
+    }
+
     #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/users', name: 'users', methods: ['GET'])]
     #[Cache(maxage: 3600, public: false, mustRevalidate: true)]
@@ -35,13 +41,23 @@ class UserController extends AbstractController
             return $this->json(['error' => 'Unauthorized'], Response::HTTP_UNAUTHORIZED);
         }
 
-        $userList = $userRepository->findByClient($client);
-        $context = SerializationContext::create()
-            ->setGroups([User::USER_LIST])
-            ->enableMaxDepthChecks();
+        $jsonUserList = $this->cache->get(
+            'user_list',
+            function (ItemInterface $item) use ($client, $userRepository, $serializer) {
+                $item->tag('user_list');
+                //I let this dump to ensure that cache is working well
+                dump("Cache MISS : génération de la liste utilisateur");
+
+                $userList = $userRepository->findByClient($client);
+                $context = SerializationContext::create()
+                    ->setGroups([User::USER_LIST])
+                    ->enableMaxDepthChecks();
 
 
-        $jsonUserList = $serializer->serialize($userList, 'json', $context);
+                return $serializer->serialize($userList, 'json', $context);
+            }
+        );
+
         return new JsonResponse($jsonUserList, Response::HTTP_OK, [], true);
     }
 
@@ -80,6 +96,8 @@ class UserController extends AbstractController
         $user->password = $passwordHasher->hashPassword($user, $userDto->plainPassword);
         $user->client = $client;
 
+        $this->cache->invalidateTags(['user_list']);
+
         $entityManager->persist($user);
         $entityManager->flush();
 
@@ -97,7 +115,7 @@ class UserController extends AbstractController
         if ($user->client !== $client) {
             return $this->json(['error' => 'Access Denied'], Response::HTTP_FORBIDDEN);
         }
-
+        $this->cache->invalidateTags(['user_list']);
         $entityManager->remove($user);
         $entityManager->flush();
 
