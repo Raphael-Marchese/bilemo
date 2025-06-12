@@ -40,6 +40,29 @@ use Hateoas\Configuration\Annotation as Hateoas;
         untilVersion: null
     )
 )]
+#[Hateoas\Relation(
+    "post",
+    href: new Hateoas\Route(
+        'createUser',
+    ),
+    exclusion: new Hateoas\Exclusion(
+        groups: [self::USER_LIST, self::USER_DETAIL],
+        sinceVersion: null,
+        untilVersion: null
+    )
+)]
+#[Hateoas\Relation(
+    "delete",
+    href: new Hateoas\Route(
+        'deleteUser',
+        parameters: ["id" => "expr(object.getId())"]
+    ),
+    exclusion: new Hateoas\Exclusion(
+        groups: [self::USER_LIST, self::USER_DETAIL],
+        sinceVersion: null,
+        untilVersion: null
+    )
+)]
 class User implements PasswordAuthenticatedUserInterface, UserInterface
 {
     public const USER_LIST = "users";
