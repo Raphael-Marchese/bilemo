@@ -17,7 +17,7 @@ use Hateoas\Configuration\Annotation as Hateoas;
         parameters: ["id" => "expr(object.getId())"]
     ),
     exclusion: new Hateoas\Exclusion(
-        groups: [self::PRODUCT_LIST, self::PRODUCT_DETAIL],
+        groups: [self::PRODUCT_LIST],
         sinceVersion: null,
         untilVersion: null
     )
@@ -32,7 +32,7 @@ use Hateoas\Configuration\Annotation as Hateoas;
         Product::PRODUCT_LIST
     ),
     exclusion: new Hateoas\Exclusion(
-        groups: [self::PRODUCT_LIST, self::PRODUCT_DETAIL],
+        groups: [self::PRODUCT_DETAIL],
         sinceVersion: null,
         untilVersion: null
     )

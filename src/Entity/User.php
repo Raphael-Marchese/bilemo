@@ -20,7 +20,7 @@ use Hateoas\Configuration\Annotation as Hateoas;
         parameters: ["id" => "expr(object.getId())"]
     ),
     exclusion: new Hateoas\Exclusion(
-        groups: [self::USER_LIST, self::USER_DETAIL],
+        groups: [self::USER_LIST],
         sinceVersion: null,
         untilVersion: null
     )
@@ -35,7 +35,7 @@ use Hateoas\Configuration\Annotation as Hateoas;
         self::USER_LIST
     ),
     exclusion: new Hateoas\Exclusion(
-        groups: [self::USER_LIST, self::USER_DETAIL],
+        groups: [self::USER_DETAIL],
         sinceVersion: null,
         untilVersion: null
     )
@@ -46,7 +46,7 @@ use Hateoas\Configuration\Annotation as Hateoas;
         'createUser',
     ),
     exclusion: new Hateoas\Exclusion(
-        groups: [self::USER_LIST, self::USER_DETAIL],
+        groups: [self::USER_LIST],
         sinceVersion: null,
         untilVersion: null
     )
