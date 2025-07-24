@@ -1,0 +1,9 @@
+### GET users list
+GET {{base_url}}/users
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### GET user details
+GET {{base_url}}/users/5
+Accept: application/json
+Authorization: Bearer {{access_token}}

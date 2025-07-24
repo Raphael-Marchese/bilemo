@@ -1,0 +1,9 @@
+### GET Products list
+GET {{base_url}}/products
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### GET Product details
+GET {{base_url}}/products/1
+Accept: application/json
+Authorization: Bearer {{access_token}}

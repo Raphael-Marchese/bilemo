@@ -1,0 +1,10 @@
+### Login user
+POST {{base_url}}/login_check
+Content-Type: application/json
+
+{
+  "username": "client@amazon.com",
+  "password": "password123"
+}
+
+> {% client.global.set("access_token", response.body.token); %}
