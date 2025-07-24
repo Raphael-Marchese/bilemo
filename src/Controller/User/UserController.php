@@ -11,6 +11,7 @@ use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use JMS\Serializer\SerializationContext;
 use JMS\Serializer\SerializerInterface;
+use Psr\Cache\InvalidArgumentException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -79,6 +80,9 @@ class UserController extends AbstractController
         return new JsonResponse($jsonUser, Response::HTTP_OK, [], true);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/users', name: 'createUser', methods: ['POST'], format: 'json')]
     public function createUser(
@@ -104,12 +108,14 @@ class UserController extends AbstractController
         return new JsonResponse(["id" => $user->id, "email" => $user->email], Response::HTTP_CREATED);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     #[IsGranted('ROLE_CLIENT', message: 'You are not allowed to access to these information')]
     #[Route('/api/users/{id}', name: 'deleteUser', methods: ['DELETE'])]
     public function deleteUser(
         #[CurrentUser] ?Client $client,
         User $user,
-        UserPasswordHasherInterface $passwordHasher,
         EntityManagerInterface $entityManager
     ): JsonResponse {
         if ($user->client !== $client) {
