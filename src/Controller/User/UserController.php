@@ -25,7 +25,7 @@ use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 class UserController extends AbstractController
 {
-    public function __construct(private TagAwareCacheInterface $cache)
+    public function __construct(private readonly TagAwareCacheInterface $cache)
     {
     }
 
@@ -45,8 +45,6 @@ class UserController extends AbstractController
             'user_list',
             function (ItemInterface $item) use ($client, $userRepository, $serializer) {
                 $item->tag('user_list');
-                //I let this dump to ensure that cache is working well
-                dump("Cache MISS : génération de la liste utilisateur");
 
                 $userList = $userRepository->findByClient($client);
                 $context = SerializationContext::create()
