@@ -73,7 +73,7 @@ php bin/console lexik:jwt:generate-keypair
 
 You can now access the API docs endpoints.
 
-* **Documentation:** `http://localhost:8000/api/docs` 
+* **Documentation:** `http://localhost:8000/docs` 
 
 ### Authentication Flow
 
